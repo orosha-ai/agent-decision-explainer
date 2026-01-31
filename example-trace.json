@@ -1,0 +1,66 @@
+{
+  "steps": [
+    {
+      "id": 1,
+      "action": "initialization",
+      "task": "Find information about AgentPrism and its capabilities",
+      "duration_ms": 45,
+      "tokens": 120
+    },
+    {
+      "id": 2,
+      "action": "tool_call",
+      "tool": "search_web",
+      "input": {
+        "query": "AgentPrism AI agent trace visualization"
+      },
+      "output": {
+        "results": [
+          {"title": "AgentPrism - React library for agent traces", "url": "..."},
+          {"title": "Agent observability tools comparison", "url": "..."}
+        ],
+        "count": 5
+      },
+      "duration_ms": 620,
+      "tokens": 1240
+    },
+    {
+      "id": 3,
+      "action": "tool_call",
+      "tool": "web_fetch",
+      "input": {
+        "url": "https://github.com/example/agentprism"
+      },
+      "output": {
+        "content": "AgentPrism is an open-source React library...",
+        "length": 4500
+      },
+      "duration_ms": 340,
+      "tokens": 890
+    },
+    {
+      "id": 4,
+      "action": "reasoning",
+      "description": "Analyzed search results and extracted key capabilities",
+      "duration_ms": 280,
+      "tokens": 670
+    },
+    {
+      "id": 5,
+      "action": "finalization",
+      "description": "Generated comprehensive response",
+      "output": {
+        "summary": "AgentPrism enables 80% faster debugging...",
+        "capabilities": ["Trace visualization", "Real-time monitoring"]
+      },
+      "duration_ms": 120,
+      "tokens": 540
+    }
+  ],
+  "summary": {
+    "total_duration_ms": 1405,
+    "total_tokens": 3460,
+    "success": true,
+    "tool_calls": 2
+  }
+}
